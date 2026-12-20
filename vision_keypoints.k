@@ -1,7 +1,7 @@
 namespace vision_keypoints;
 
 import std;
-import .internal.core;
+import .internal.vision_keypoints_core;
 
 struct KeypointReport {
     ok:         bool = false,
@@ -28,7 +28,7 @@ fn detect_features(img: const i64[:], w: i64, h: i64, thresh: i64) -> KeypointRe
     for r in 1..(h - 1) {
         for c in 1..(w - 1) {
             let v = img[r * w + c];
-            if v >= thresh && core::is_local_peak(img, w, r, c) {
+            if v >= thresh && vision_keypoints_core::is_local_peak(img, w, r, c) {
                 cnt += 1;
                 if v > bs {
                     bs = v;

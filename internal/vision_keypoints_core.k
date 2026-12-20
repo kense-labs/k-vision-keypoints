@@ -1,4 +1,4 @@
-namespace core;
+namespace vision_keypoints_core;
 
 import std;
 
