@@ -12,12 +12,12 @@ struct KeypointReport {
     best_score: i64  = 0,
 }
 
-fn keypoints_diagnostic(rc: i64) -> const u8[:] {
+inline fn keypoints_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "require image >= 3x3 (<=64 px) and positive threshold";
 }
 
-fn detect_features(img: const i64[:], w: i64, h: i64, thresh: i64) -> KeypointReport {
+inline fn detect_features(img: const i64[:], w: i64, h: i64, thresh: i64) -> KeypointReport {
     if w < 3 || h < 3 || w * h > 64 || img.len != w * h || thresh < 1 {
         return KeypointReport { ok: false, rc: 1, .. };
     }
